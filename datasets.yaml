@@ -1,0 +1,20 @@
+# Datasets listed in the catalogue on the docs site.
+#
+# Each entry is a GitHub repo that holds one dataset's LinkML schema. At build time the
+# catalogue hook (hooks/catalogue.py) reads, from the repo's latest release:
+#   - the schema (`schema`), for the title, description, coverage annotations and tables
+#   - gateway/gateway.yaml and gateway/metadata.yaml, if present, for the HDR UK Gateway
+#     link and DOI
+#
+# Optional keys:
+#   ref:  a tag or branch to read instead of the latest release (e.g. to pin a version)
+#   docs: the dataset's docs site, if it isn't https://<owner>.github.io/<repo>/
+#
+# Order here is the order on the site.
+datasets:
+  - repo: health-informatics-uon/nuh-data-sact
+    schema: schemas/sact.yaml
+  - repo: health-informatics-uon/nuh-data-cosd
+    schema: schemas/cosd.yaml
+  - repo: health-informatics-uon/nuh-data-epr
+    schema: schemas/epr.yaml

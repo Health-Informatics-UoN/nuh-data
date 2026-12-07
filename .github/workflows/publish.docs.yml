@@ -3,6 +3,10 @@ name: Deploy docs
 on: # yamllint disable-line rule:truthy
   push:
     branches: [main]
+  # The catalogue is built from each dataset repo's latest release, so rebuild daily
+  # to pick up new releases there.
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -51,12 +55,6 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --group dev --no-progress
-
-      - name: Generate schema documentation
-        run: |
-          uv run gen-doc -d docs/datasets/sact schemas/datasets/sact/sact.yaml
-          uv run gen-doc -d docs/datasets/cosd schemas/datasets/cosd/cosd.yaml
-          uv run gen-doc -d docs/datasets/demographics schemas/datasets/demographics/demographics.yaml
 
       - name: Deploy docs
         run: uv run mkdocs gh-deploy --force

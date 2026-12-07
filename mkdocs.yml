@@ -20,8 +20,13 @@ extra:
 extra_css:
   - stylesheets/extra.css
 
+# Builds the dataset catalogue on the home page from datasets.yaml
+hooks:
+  - hooks/catalogue.py
+
 markdown_extensions:
   - tables
+  - attr_list
   - toc:
       permalink: true
   - admonition
