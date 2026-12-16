@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: generate
+        name: regenerate schema
+        entry: uv run scripts/generate.py
+        language: system
+        pass_filenames: false
+        always_run: true
